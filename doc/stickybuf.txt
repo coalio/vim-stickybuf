@@ -1,0 +1,51 @@
+*stickybuf.txt*  VS Code-like preview buffers for Vim
+
+Author: Coal (@coalio)
+License: MIT (same as repository)
+
+INTRODUCTION                                    *stickybuf-introduction*
+
+stickybuf keeps one "preview" buffer that can be replaced when opening a new
+file, similar to VS Code preview tabs.
+
+If you use buffers for navigation, you may find it useful to have a single
+buffer that can be reused for previewing files without cluttering your buffer
+list. stickybuf provides this functionality by designating one buffer as the
+"preview" buffer, which can be easily replaced or pinned.
+
+BEHAVIOR                                        *stickybuf-behavior*
+
+- A newly opened normal buffer becomes the preview buffer.
+- Opening another normal buffer replaces the previous preview buffer when it
+  is unmodified and not visible in any window.
+- Entering Insert mode or modifying the current preview buffer pins it.
+
+COMMANDS                                        *stickybuf-commands*
+
+:StickyBufPin
+        Pin current preview buffer (same as CTRL + K).
+
+:StickyBufStatus
+        Print current preview buffer state.
+
+MAPPINGS                                        *stickybuf-mappings*
+
+<C-k>   Pin current preview buffer (default)
+
+Configuration:
+>
+  let g:stickybuf_no_default_mapping = 1
+  let g:stickybuf_manual_pin_mapping = '<leader>kp'
+<
+
+AIRLINE                                         *stickybuf-airline*
+
+If vim-airline is installed, stickybuf appends " [Preview]" to section C of
+the current buffer statusline when that buffer is the active preview buffer.
+
+Disable this behavior:
+>
+  let g:stickybuf_enable_airline_preview_suffix = 0
+<
+
+ vim:tw=78:ts=8:ft=help:norl:

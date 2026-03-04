@@ -1,0 +1,12 @@
+# Editor
+*.swp
+*.swo
+*~
+.*.sw?
+
+# Help tags (optional: commit doc/tags so :help works without running helptags)
+# doc/tags
+
+# OS
+.DS_Store
+Thumbs.db
